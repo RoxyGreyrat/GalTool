@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GalTool.Core/GalTool.Core.csproj" />
+    <Project Path="src/GalTool.Desktop/GalTool.Desktop.csproj" />
+    <Project Path="src/GalTool.UnpackWorker/GalTool.UnpackWorker.csproj" />
+  </Folder>
+</Solution>

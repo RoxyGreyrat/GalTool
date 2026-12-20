@@ -1,0 +1,38 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+
+# Rust
+target/
+
+# Frontend / Node
+node_modules/
+dist/
+wwwroot/
+src/frontend/tsconfig.tsbuildinfo
+
+# Distribution
+release/
+*.zip
+*.7z
+
+# Runtime / Local User Data
+data/
+vendor/
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+*.pfx
+*.key
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

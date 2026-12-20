@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>0.2.0</Version>
+    <Product>GalTool</Product>
+    <Description>All-in-one Galgame Manager, Launcher, and Multi-Engine Unpacker</Description>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GalTool.Core\GalTool.Core.csproj" />
+    <ProjectReference Include="..\GalTool.UnpackWorker\GalTool.UnpackWorker.csproj"
+                      ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true"
+                      PrivateAssets="all" Private="false" />
+    <Content Update="wwwroot\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\GalTool.Xp3Engine\target\release\galtool_xp3.dll" Condition="Exists('..\GalTool.Xp3Engine\target\release\galtool_xp3.dll')" CopyToOutputDirectory="PreserveNewest" Link="galtool_xp3.dll" />
+    <None Include="..\..\vendor\Unity\classdata.tpk" Condition="Exists('..\..\vendor\Unity\classdata.tpk')" CopyToOutputDirectory="PreserveNewest" Link="tools\unity\classdata.tpk" />
+  </ItemGroup>
+
+  <!-- The worker and both legacy toolsets run in their own application directories. -->
+  <Target Name="PublishUnpackTools" AfterTargets="ComputeFilesToPublish">
+    <ItemGroup>
+      <_Garbro Include="..\..\vendor\GARbro\**\*.dll;..\..\vendor\GARbro\**\*.dll.config;..\..\vendor\GARbro\GalTool.UnpackWorker.exe*" />
+      <_GameData Include="..\..\vendor\GARbro\GameData\**\*" />
+      <_FreeMote Include="..\..\vendor\FreeMote\**\*"
+                 Exclude="..\..\vendor\FreeMote\Emt*.exe*;..\..\vendor\FreeMote\FreeMoteViewer.exe*;..\..\vendor\FreeMote\PsBuild.exe*" />
+      <ResolvedFileToPublish Include="@(_Garbro)" RelativePath="tools\garbro\%(RecursiveDir)%(Filename)%(Extension)" />
+      <ResolvedFileToPublish Include="@(_GameData)" RelativePath="tools\garbro\GameData\%(RecursiveDir)%(Filename)%(Extension)" />
+      <ResolvedFileToPublish Include="@(_FreeMote)" RelativePath="tools\freemote\%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- WebView2 also adds a WPF assembly that conflicts with WinForms' WindowsBase. -->
+  <Target Name="ExcludeWebView2Wpf" BeforeTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <Reference Remove="@(Reference)" Condition="'%(Reference.Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+    </ItemGroup>
+  </Target>
+
+</Project>
